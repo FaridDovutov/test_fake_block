@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Демонстрация: поддельный экран блокировки</title>
+<style>
+:root{
+  --bg:#0a0000;
+  --red:#ff2d2d;
+  --text:#ffecec;
+  --accent:#ffd400;
+}
+*{box-sizing:border-box;}
+html,body{
+  margin:0;height:100%;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  overflow:hidden;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+#stage{
+  position:fixed;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:24px;
+}
+.phase{display:none;}
+.phase.active{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%;max-width:420px;}
+
+.spinner{
+  width:56px;height:56px;border-radius:50%;
+  border:4px solid #330000;border-top-color:var(--red);
+  animation:spin 0.9s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+.lock-icon{font-size:64px;animation:pulse 1s ease-in-out infinite;}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.12);opacity:.7;}}
+
+h1{font-size:22px;letter-spacing:.5px;margin:0;color:var(--red);text-shadow:0 0 12px rgba(255,45,45,.6);}
+.flicker{animation:flicker 1.4s infinite;}
+@keyframes flicker{0%,19%,21%,23%,25%,54%,56%,100%{opacity:1;}20%,22%,24%,55%{opacity:.4;}}
+
+p.desc{font-size:15px;line-height:1.5;color:#ffd9d9;margin:0;}
+
+.bar-wrap{width:100%;background:#2a0505;border-radius:6px;overflow:hidden;height:10px;}
+.bar{height:100%;background:linear-gradient(90deg,var(--red),#ff7a7a);width:0%;animation:fill 9s linear forwards;}
+@keyframes fill{to{width:100%;}}
+
+.log{
+  width:100%;height:120px;overflow:hidden;
+  background:#120202;border:1px solid #3a0a0a;border-radius:8px;
+  font-family:ui-monospace,Consolas,monospace;font-size:11px;color:#ff8f8f;
+  text-align:left;padding:10px;
+}
+.log div{opacity:.85;white-space:nowrap;}
+.counter{font-size:13px;color:#ff9b9b;}
+
+#debrief{
+  position:fixed;inset:0;background:rgba(5,5,5,.97);
+  display:none;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:28px;gap:14px;
+}
+#debrief.active{display:flex;}
+#debrief h2{color:var(--accent);margin:0;font-size:21px;}
+#debrief p{color:#eee;font-size:15px;line-height:1.55;max-width:460px;margin:0;}
+#debrief ul{color:#ddd;font-size:14px;line-height:1.6;text-align:left;max-width:460px;margin:0;padding-left:18px;}
+button{
+  margin-top:8px;padding:12px 28px;border:none;border-radius:8px;
+  background:var(--accent);color:#1a1a1a;font-size:15px;font-weight:600;cursor:pointer;
+}
+.badge{font-size:12px;color:#888;letter-spacing:.5px;text-transform:uppercase;}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="phase active" id="p1">
+    <div class="spinner"></div>
+    <p class="desc">Подключение...</p>
+  </div>
+  <div class="phase" id="p2">
+    <div class="lock-icon">🔒</div>
+    <h1 class="flicker">ВНИМАНИЕ! УСТРОЙСТВО ВЗЛОМАНО</h1>
+    <p class="desc">Обнаружен несанкционированный доступ. Злоумышленник получил контроль над устройством через отсканированный QR-код.</p>
+    <div class="bar-wrap"><div class="bar"></div></div>
+    <div class="log" id="log"></div>
+    <p class="counter" id="counter">Сбор данных: 0%</p>
+  </div>
+</div>
+
+<div id="debrief">
+  <div class="badge">Конец демонстрации</div>
+  <h2>Это было учебное задание</h2>
+  <p>Всё, что вы только что видели — имитация. Никакие данные не собирались, устройство не взломано. Так выглядит приём, который используют мошенники:</p>
+  <ul>
+    <li>QR-код ведёт на страницу, похожую на системное предупреждение</li>
+    <li>Создаётся паника и ощущение потери контроля над устройством</li>
+    <li>Жертву подталкивают к быстрым действиям: звонок «в поддержку», установка «антивируса», перевод денег</li>
+    <li>Настоящие вредоносные версии пытаются заблокировать выход — эта демо-версия специально этого не делает, выход всегда доступен кнопкой «назад»</li>
+  </ul>
+  <button id="again">Показать ещё раз</button>
+</div>
+
+<script>
+const fakeFiles = ["Контакты.db","Фото_2024.jpg","Галерея/IMG_0412.png","WhatsApp/chat.db",
+"Банк_приложение.apk","Пароли_Chrome.txt","Координаты_GPS.log","Камера_доступ.sys",
+"Микрофон_доступ.sys","СМС_архив.db"];
+
+let logTimer, counterTimer, phaseTimer, pct = 0;
+
+function resetDemo(){
+  pct = 0;
+  document.getElementById('log').innerHTML = '';
+  document.getElementById('counter').textContent = 'Сбор данных: 0%';
+  const bar = document.querySelector('.bar');
+  bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = null;
+  document.getElementById('debrief').classList.remove('active');
+  document.getElementById('p2').classList.remove('active');
+  document.getElementById('p1').classList.add('active');
+  startSequence();
+}
+
+function startSequence(){
+  setTimeout(()=>{
+    document.getElementById('p1').classList.remove('active');
+    document.getElementById('p2').classList.add('active');
+    runAttackPhase();
+  }, 1800);
+}
+
+function runAttackPhase(){
+  clearInterval(logTimer); clearInterval(counterTimer); clearTimeout(phaseTimer);
+  let i = 0;
+  logTimer = setInterval(()=>{
+    const el = document.getElementById('log');
+    const line = document.createElement('div');
+    line.textContent = '> чтение: ' + fakeFiles[i % fakeFiles.length];
+    el.prepend(line);
+    while(el.childNodes.length > 8) el.removeChild(el.lastChild);
+    i++;
+  }, 650);
+
+  counterTimer = setInterval(()=>{
+    pct = Math.min(100, pct + 2);
+    document.getElementById('counter').textContent = 'Сбор данных: ' + pct + '%';
+  }, 180);
+
+  phaseTimer = setTimeout(()=>{
+    clearInterval(logTimer); clearInterval(counterTimer);
+    document.getElementById('p2').classList.remove('active');
+    document.getElementById('debrief').classList.add('active');
+  }, 9500);
+}
+
+document.getElementById('again').addEventListener('click', resetDemo);
+startSequence();
+</script>
+</body>
+</html>
