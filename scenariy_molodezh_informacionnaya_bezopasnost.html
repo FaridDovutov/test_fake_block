@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Молодёжь и информационная безопасность</title>
+<style>
+:root{
+  --bg:#07111f;--panel:#101f33;--panel2:#142943;--text:#edf5ff;
+  --muted:#a9bdd3;--cyan:#55d6e8;--blue:#6c8cff;--line:rgba(160,195,225,.18);
+  --gold:#ffd27a;--shadow:0 18px 55px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 80% 0%,#17375a 0,transparent 35%),var(--bg);
+ color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1100px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(7,17,31,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0}
+.brand{font-weight:800;letter-spacing:.3px}.brand span{color:var(--cyan)}
+.navlinks{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.navlinks a:hover{color:var(--cyan)}
+.hero{padding:76px 0 56px}
+.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(34px,6vw,62px);line-height:1.08;max-width:850px;margin:18px 0}
+.lead{font-size:18px;color:var(--muted);max-width:760px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin:25px 0}
+.pill{border:1px solid var(--line);background:rgba(255,255,255,.04);padding:7px 13px;border-radius:30px;color:#cfe6fa;font-size:13px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+button,.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:750;cursor:pointer}
+.primary{background:linear-gradient(120deg,var(--cyan),#8be7d4);color:#061522}
+.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.hero-card{margin-top:38px;padding:24px;border-radius:22px;background:linear-gradient(135deg,rgba(85,214,232,.13),rgba(108,140,255,.12));border:1px solid var(--line);box-shadow:var(--shadow)}
+.hero-card strong{color:var(--cyan)}
+section{padding:30px 0;scroll-margin-top:85px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:18px}
+.kicker{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+h2{font-size:clamp(25px,4vw,36px);line-height:1.2;margin:7px 0}
+.number{font-size:42px;font-weight:900;color:rgba(85,214,232,.28)}
+.card{background:linear-gradient(145deg,rgba(20,41,67,.95),rgba(13,29,49,.96));border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:var(--shadow)}
+.card p{margin:10px 0}.muted{color:var(--muted)}
+.script{border-left:3px solid var(--cyan);padding:14px 18px;background:rgba(85,214,232,.06);border-radius:0 12px 12px 0;margin:16px 0}
+.script b{color:var(--cyan)}
+.note{background:rgba(255,210,122,.08);border:1px solid rgba(255,210,122,.25);padding:15px 17px;border-radius:13px;color:#ffe7b8;margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mini{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:15px;padding:18px}
+.mini h3{margin:0 0 7px;font-size:17px;color:#d9f7ff}
+ul{padding-left:22px}li{margin:7px 0}
+.tag{display:inline-block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--cyan);font-weight:800;margin-bottom:7px}
+.video-placeholder{border:1px dashed rgba(85,214,232,.5);background:linear-gradient(135deg,rgba(85,214,232,.08),rgba(108,140,255,.08));border-radius:16px;padding:25px;text-align:center}
+.play{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--cyan);color:#061522;font-size:23px;margin:0 auto 12px}
+.timeline{display:grid;gap:10px}
+.time-row{display:flex;justify-content:space-between;gap:15px;padding:12px 15px;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:12px}
+.time-row span:last-child{color:var(--cyan);white-space:nowrap;font-weight:750}
+footer{padding:45px 0 60px;text-align:center;color:var(--muted)}
+hr{border:0;border-top:1px solid var(--line);margin:25px 0}
+@media(max-width:700px){.nav{align-items:flex-start;flex-direction:column}.navlinks{gap:10px}.hero{padding:52px 0 35px}.grid{grid-template-columns:1fr}.card{padding:19px}.section-head{align-items:center}}
+@media print{
+ body{background:#fff;color:#111;font-size:11pt}
+ header,.actions,.number{display:none!important}
+ .wrap{width:100%}.hero{padding:15px 0}.lead,.muted{color:#444}
+ .card,.mini,.hero-card,.script,.video-placeholder,.time-row{background:#fff!important;color:#111!important;box-shadow:none;border:1px solid #bbb;break-inside:avoid}
+ .script b,.kicker,.eyebrow,.tag,h2,.mini h3{color:#111!important}
+ section{padding:12px 0;break-inside:avoid}
+ .note{color:#111;background:#fff;border:1px solid #aaa}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <div class="brand">CYBER<span>SAFE</span> · ПРОГРАММА</div>
+  <nav class="navlinks">
+   <a href="#opening">Открытие</a><a href="#presentation1">Презентация 1</a>
+   <a href="#report">Доклад</a><a href="#presentation2">Презентация 2</a>
+   <a href="#video">Видео</a><a href="#closing">Заключение</a>
+  </nav>
+ </div>
+</header>
+<main class="wrap">
+ <div class="hero">
+  <div class="eyebrow">Информационно-просветительское мероприятие</div>
+  <h1>Молодёжь и информационная безопасность</h1>
+  <p class="lead">Хакеры, искусственный интеллект и цифровые угрозы: знания, ответственность и защита в современном мире.</p>
+  <div class="pills"><span class="pill">1 ведущая</span><span class="pill">2 презентации</span><span class="pill">1 доклад</span><span class="pill">1 видеоролик</span><span class="pill">25–30 минут</span></div>
+  <div class="actions">
+   <button class="primary" onclick="window.print()">Печать / сохранить в PDF</button>
+   <a class="btn secondary" href="#schedule">Посмотреть программу</a>
+  </div>
+  <div class="hero-card"><strong>Главная идея</strong><br>Цифровая безопасность начинается с грамотности каждого человека. Молодёжь должна не только пользоваться технологиями, но и понимать риски, защищать свои данные и ответственно применять искусственный интеллект.</div>
+ </div>
+
+ <section id="opening">
+  <div class="section-head"><div><div class="kicker">01 · Открытие</div><h2>Представление мероприятия</h2></div><div class="number">01</div></div>
+  <div class="card">
+   <div class="tag">Слова ведущей</div>
+   <div class="script"><b>Ведущая:</b><br>
+   Уважаемые преподаватели, дорогие студенты и гости нашего мероприятия! Добрый день!<br><br>
+   Сегодня мы проводим информационно-просветительское мероприятие на тему «Молодёжь и информационная безопасность».<br><br>
+   В современном мире информационные технологии стремительно развиваются и становятся неотъемлемой частью нашей повседневной жизни. Интернет, социальные сети и искусственный интеллект открывают перед человечеством огромные возможности для обучения, работы и общения.<br><br>
+   Однако вместе с развитием технологий появляются и новые угрозы: хакерские атаки, интернет-мошенничество, кража персональных данных и распространение ложной информации.<br><br>
+   Поэтому сегодня мы поговорим о роли молодёжи в обеспечении информационной безопасности, деятельности хакеров, возможностях искусственного интеллекта и современных способах защиты информации.<br><br>
+   Надеемся, что наше мероприятие будет интересным и познавательным для каждого из вас. Итак, начинаем!</div>
+  </div>
+ </section>
+
+ <section id="presentation1">
+  <div class="section-head"><div><div class="kicker">02 · Презентация № 1</div><h2>Молодёжь и информационная безопасность</h2></div><div class="number">02</div></div>
+  <div class="card">
+   <div class="tag">Докладчик: Шодмонбеков Мунис</div>
+   <p class="muted">Цель выступления — показать, почему цифровая грамотность важна для молодых людей и как защитить себя в интернете.</p>
+   <div class="script"><b>Ведущая:</b><br>
+   Для начала рассмотрим одну из важнейших тем современного цифрового общества — информационную безопасность молодёжи.<br><br>
+   Сегодня молодые люди активно используют интернет, социальные сети и цифровые технологии. Но всегда ли мы задумываемся о безопасности своих данных?<br><br>
+   Как защитить личную информацию? Как избежать киберугроз? Как правильно вести себя в цифровом пространстве?<br><br>
+   На эти вопросы ответит наша первая презентация. Приглашаем выступить Шодмонбекова Муниса с темой «Молодёжь и информационная безопасность».</div>
+   <div class="grid">
+    <div class="mini"><h3>Основные вопросы</h3><ul><li>Что такое информационная безопасность?</li><li>Персональные данные и цифровой след</li><li>Пароли и двухфакторная защита</li><li>Фишинг и кибербуллинг</li></ul></div>
+    <div class="mini"><h3>После выступления</h3><p class="muted">Спасибо за содержательное выступление! Действительно, информационная безопасность начинается с цифровой грамотности каждого человека.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="report">
+  <div class="section-head"><div><div class="kicker">03 · Доклад</div><h2>Хакерские атаки в ноябре 2026 года</h2></div><div class="number">03</div></div>
+  <div class="card">
+   <div class="tag">Докладчик: Куботов Кубот</div>
+   <p class="muted">Тема доклада: «Хакерские атаки в ноябре 2026 года: современные угрозы и вызовы».</p>
+   <div class="script"><b>Ведущая:</b><br>
+   Уважаемые участники! Мы поговорили о безопасности молодёжи, а теперь перейдём к одной из наиболее серьёзных проблем цифрового мира — хакерским атакам.<br><br>
+   Кто такие хакеры? Какие цели они преследуют? Какие киберинциденты происходили в ноябре 2026 года? И какую опасность они представляют для общества?<br><br>
+   Предоставляем слово докладчику — Куботову Куботу — для более подробного рассмотрения данной темы.</div>
+   <div class="mini">
+    <h3>Структура доклада</h3>
+    <ol>
+     <li>Кто такие хакеры: этичные специалисты и злоумышленники.</li>
+     <li>Какие виды кибератак встречаются: фишинг, вредоносные программы, утечки данных и атаки на сервисы.</li>
+     <li>Два-три подтверждённых примера инцидентов, произошедших именно в ноябре 2026 года.</li>
+     <li>Последствия атак для организаций и обычных пользователей.</li>
+     <li>Выводы: как предотвращать киберугрозы.</li>
+    </ol>
+   </div>
+   <div class="note"><b>Важно для докладчика:</b> перед выступлением добавьте сюда проверенные примеры событий ноября 2026 года и укажите источники. Не называйте неподтверждённые сообщения фактами.</div>
+   <div class="script"><b>Ведущая после доклада:</b><br>
+   Благодарим за интересный и познавательный доклад! Приведённые примеры показывают, что киберугрозы постоянно развиваются, поэтому защита информационных систем приобретает всё большее значение.</div>
+  </div>
+ </section>
+
+ <section id="presentation2">
+  <div class="section-head"><div><div class="kicker">04 · Презентация № 2</div><h2>Хакеры и искусственный интеллект</h2></div><div class="number">04</div></div>
+  <div class="card">
+   <div class="tag">Докладчик: Хидиров Фахриддин</div>
+   <p class="muted">Тема: «Хакеры и искусственный интеллект: возможности и опасности».</p>
+   <div class="script"><b>Ведущая:</b><br>
+   Сегодня искусственный интеллект становится одной из важнейших технологий современности.<br><br>
+   Он помогает анализировать информацию, обнаруживать киберугрозы и защищать компьютерные системы. Однако, к сожалению, искусственный интеллект может использоваться и злоумышленниками — например, для создания поддельных сообщений, имитации голоса человека и совершенствования методов интернет-мошенничества.<br><br>
+   Возникает важный вопрос: искусственный интеллект — наш помощник или новая угроза информационной безопасности?<br><br>
+   Предлагаем вашему вниманию вторую презентацию на тему «Хакеры и искусственный интеллект: возможности и опасности». Приглашаем выступить Хидирова Фахриддина!</div>
+   <div class="grid">
+    <div class="mini"><h3>ИИ для защиты</h3><ul><li>Обнаружение подозрительной активности</li><li>Анализ больших объёмов данных</li><li>Выявление аномалий</li><li>Помощь специалистам по безопасности</li></ul></div>
+    <div class="mini"><h3>Возможные риски</h3><ul><li>Поддельные сообщения и изображения</li><li>Имитация голоса и личности</li><li>Более убедительный фишинг</li><li>Автоматизация действий злоумышленников</li></ul></div>
+   </div>
+   <div class="script"><b>Ведущая после презентации:</b><br>
+   Спасибо за выступление! Мы убедились, что искусственный интеллект может быть мощным инструментом как для защиты информации, так и для создания новых угроз. Всё зависит от того, кто и с какой целью его использует.</div>
+  </div>
+ </section>
+
+ <section id="video">
+  <div class="section-head"><div><div class="kicker">05 · Видеоролик</div><h2>Интернет-мошенничество</h2></div><div class="number">05</div></div>
+  <div class="card">
+   <p class="muted">Тема видеоролика: «Интернет-мошенничество: как не стать жертвой обмана?»</p>
+   <div class="script"><b>Ведущая:</b><br>
+   Уважаемые преподаватели и студенты!<br><br>
+   Ещё одной серьёзной проблемой современного цифрового общества является интернет-мошенничество.<br><br>
+   Каждый день люди сталкиваются с подозрительными звонками, фальшивыми сообщениями, поддельными сайтами и предложениями, которые могут привести к потере денежных средств и личных данных.<br><br>
+   Мошенники постоянно придумывают новые способы обмана, поэтому каждый пользователь интернета должен быть внимательным и осторожным.<br><br>
+   А сейчас предлагаем вашему вниманию видеоролик на тему «Интернет-мошенничество: как не стать жертвой обмана?».</div>
+   <div class="video-placeholder">
+    <div class="play">▶</div>
+    <b>Место для видеоролика</b>
+    <p class="muted">Вставьте ссылку на видео или откройте заранее подготовленный файл на компьютере.</p>
+   </div>
+   <div class="script"><b>Ведущая после просмотра:</b><br>
+   Как мы увидели, мошенничество может затронуть каждого из нас. Поэтому необходимо проверять информацию, не переходить по подозрительным ссылкам и никогда не сообщать посторонним свои пароли и коды подтверждения.<br><br>
+   Помните: ваша безопасность начинается с вашей внимательности!</div>
+  </div>
+ </section>
+
+ <section id="closing">
+  <div class="section-head"><div><div class="kicker">06 · Завершение</div><h2>Заключение мероприятия</h2></div><div class="number">06</div></div>
+  <div class="card">
+   <div class="script"><b>Ведущая:</b><br>
+   Уважаемые преподаватели, дорогие студенты и гости!<br><br>
+   Наше мероприятие подходит к завершению.<br><br>
+   Сегодня мы рассмотрели важные вопросы информационной безопасности, поговорили о роли молодёжи в цифровом обществе, узнали о современных хакерских атаках, возможностях и опасностях искусственного интеллекта, а также об интернет-мошенничестве.<br><br>
+   Мы должны понимать, что технологии сами по себе не являются ни добром, ни злом. Всё зависит от того, как человек их использует.<br><br>
+   Особенно важно, чтобы молодое поколение обладало необходимыми знаниями, умело защищать свои данные и ответственно относилось к использованию информационных технологий.<br><br>
+   В завершение хочется сказать: <b>«Будущее цифрового мира зависит от наших знаний, ответственности и безопасности. Будем грамотными пользователями и защитниками информационного пространства!»</b><br><br>
+   Благодарим всех за внимание и участие! На этом наше мероприятие объявляется закрытым. Спасибо!</div>
+  </div>
+ </section>
+
+ <section id="schedule">
+  <div class="section-head"><div><div class="kicker">План мероприятия</div><h2>Порядок и время</h2></div></div>
+  <div class="card timeline">
+   <div class="time-row"><span>1. Представление и открытие</span><span>3 мин</span></div>
+   <div class="time-row"><span>2. Презентация № 1 — Молодёжь и информационная безопасность (Шодмонбеков Мунис)</span><span>5 мин</span></div>
+   <div class="time-row"><span>3. Доклад — Хакерские атаки в ноябре 2026 года (Куботов Кубот)</span><span>7 мин</span></div>
+   <div class="time-row"><span>4. Презентация № 2 — Хакеры и искусственный интеллект (Хидиров Фахриддин)</span><span>5 мин</span></div>
+   <div class="time-row"><span>5. Видеоролик — Интернет-мошенничество</span><span>3 мин</span></div>
+   <div class="time-row"><span>6. Заключение</span><span>2 мин</span></div>
+   <div class="time-row"><b>Общая продолжительность</b><span>25 мин</span></div>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap">«Безопасность в интернете начинается с каждого из нас.»<br><small>Программа мероприятия · Молодёжь и информационная безопасность</small></div></footer>
+</body>
+</html>
